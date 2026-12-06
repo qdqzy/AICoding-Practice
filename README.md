@@ -21,6 +21,67 @@ AICoding-Practice/
     └── .agents/skills/                # project-local agent skills
 ```
 
+## Dependencies
+
+### 1. Lab notebook — JupyterLab
+
+The handbook is a Jupyter notebook. To read and run it you need **JupyterLab** (or Jupyter Notebook 7), or **VS Code with the Jupyter and Python extensions**. JupyterLab is the only extra Python package required for the notebook itself:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install jupyterlab
+python -m jupyter lab
+```
+
+Then open `lab-handbook/AI_Coding_Lab_Handbook.ipynb`.
+
+A few cells import the ticket system's FastAPI app to inspect its routes, so install the backend requirements into the same environment if you want to execute every cell:
+
+```bash
+python -m pip install -r ticket-system/backend/requirements.txt
+```
+
+### 2. AI coding environment
+
+The lab is driven by an **AI coding agent** that can read and edit files and run shell commands — for example Claude Code (terminal or the Claude desktop app's Code tab), Codex CLI, Cursor, VS Code agent mode, or DeepSeek Harness.
+
+- Open the **repository root** (`AICoding-Practice/`) as the workspace, not `ticket-system/` on its own: the agent must see both `lab-handbook/` and `ticket-system/`.
+- Install **Git** (any recent version) for cloning and version control.
+- Install the two skills the lab uses:
+
+```bash
+# OpenSpec CLI and project skills
+npm install -g @fission-ai/openspec
+cd ticket-system && openspec update
+
+# grill-me and grilling, into your agent's global skills directory
+npx skills@latest add mattpocock/skills
+```
+
+When the `npx skills` installer asks, choose your agent and select `grill-me` and `grilling`. The OpenSpec skills are also committed under `ticket-system/.agents/skills/`, so the project carries its own copy.
+
+Skills are invoked as `/opsx:propose` and `/grill-me` in Claude Code, or `$opsx:propose` and `$grill-me` in Codex, depending on the agent.
+
+### 3. Ticket system runtime
+
+| Tool | Version | Used for |
+|---|---|---|
+| Python | 3.10 or newer | Backend (FastAPI); SQLite through the standard library |
+| Node.js | 20 or newer | Frontend build/dev server, OpenSpec CLI, `npx skills` |
+| npm | bundled with Node | Installing frontend and global CLI packages |
+| Git | any recent | Cloning the repository |
+| A modern browser | — | The web UI |
+
+- **Backend packages:** `fastapi` and `uvicorn`, listed in `ticket-system/backend/requirements.txt`.
+- **Frontend packages:** React 19, TypeScript and Vite 8, installed by `npm install` in `ticket-system/frontend/`.
+- **Database:** SQLite is part of Python's standard library; there is no database server to install.
+- **Ports:** backend `8000`, frontend `5173`.
+- **Network:** no external services; the frontend talks only to the local API.
+
+The verification scripts in `ticket-system/_verify/` use only the Python standard library, so they need no additional packages — just a running backend.
+
 ## The ticket system
 
 The app is a single-page ticket tracker with no authentication, no user accounts and no external services. Its data lives in one SQLite file.
@@ -42,7 +103,7 @@ Chapters 4 and 5 then extend the same system with CSV export, dashboard charts, 
 
 ## Run it
 
-Requirements: Python 3.10+ and Node.js 20+.
+With the dependencies above installed:
 
 Backend (port 8000):
 
