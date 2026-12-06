@@ -1,0 +1,46 @@
+schema: spec-driven
+
+context: |
+  Project: Ticket System, a small ticket-management web app for a network operations team.
+  Built for an SDD (spec-driven development) training demo; not a general-purpose helpdesk.
+
+  Stack and hard constraints:
+  - Frontend: Vite + React + TypeScript. Dev server on 5173, proxying /api to the backend.
+  - Backend: FastAPI (Python) serving a JSON REST API under /api, run with uvicorn on 8000.
+  - Storage: SQLite via the Python `sqlite3` standard library; database file `ticket.db`. No ORM.
+  - Keep dependencies minimal. Frontend: react, react-dom, vite, typescript. Backend: fastapi, uvicorn.
+    Do not add a UI kit, CSS framework, state library, ORM, or test framework unless a proposal justifies it.
+  - No authentication, no user accounts, no external services, no network calls beyond the app's own API.
+
+  Business constraints:
+  - A ticket has: id, code, title, description, status, priority, assignee, created_at, updated_at.
+  - Ticket code is `TKT-` plus a zero-padded 4-digit sequence, auto-incremented and unique.
+  - Status is one of: open, in-progress, resolved, closed. Only these transitions are legal:
+    open -> in-progress, in-progress -> resolved, resolved -> closed, resolved -> in-progress (reopen).
+    Any other transition is rejected by the backend.
+  - Priority is one of: high, medium, low.
+  - Assignee is chosen from a built-in list of names (no external directory).
+
+  Language: write all OpenSpec artifacts, UI copy, code, identifiers, and commands in English.
+
+rules:
+  proposal:
+    - Include an "Out of Scope" section.
+    - State why now and the consequence of not doing it.
+  specs:
+    - Cover at least one happy path and one boundary/error scenario per requirement.
+    - Describe observable behavior only; no frameworks, components, or function names.
+    - Use SHALL or MUST for normative behavior.
+  tasks:
+    - Write each task as a `- [ ]` checkbox; no task longer than 60 minutes.
+    - Each task maps to at least one requirement or scenario.
+
+operations:
+  apply:
+    guidance:
+      - Run relevant checks before checking off a task.
+      - Do not implement anything outside tasks; update artifacts first if a gap appears.
+  archive:
+    guidance:
+      - Confirm `openspec validate --all --strict` passes before archiving.
+      - Commit the main specs and archive folder after archiving.

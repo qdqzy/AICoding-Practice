@@ -1,0 +1,9 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+*.bak
+*.db
+.venv/
+node_modules/
+dist/
+.ipynb_checkpoints/
