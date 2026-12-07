@@ -79,23 +79,40 @@ source .venv/bin/activate
 python -m pip install jupyterlab notebook -r ticket-system/backend/requirements.txt
 ```
 
-### 4. Install the lab skills
+### 4. Install the lab skills globally
 
-Install the two skills the lab uses:
+Paste this prompt into your agent. It installs both skills into your agent's **global** skills directory, so they are available in every project and in the built-in `/` (Claude Code) or `$` (Codex) menus:
+
+```text
+Install OpenSpec and grill-me globally for my AI coding agent, so I can invoke
+them with the built-in / commands in Claude Code or $ commands in Codex.
+
+From ticket-system/, run: openspec init --scope global --tools claude,codex
+(use the tool names for your agent; `all` installs every supported agent).
+Then run: npx skills@latest add mattpocock/skills, choose this agent, and
+select grill-me and grilling.
+
+Verify that the OpenSpec skills and grill-me appear in the skill menu.
+Do not modify project source files.
+```
+
+The agent will run commands equivalent to:
 
 ```bash
-# OpenSpec CLI and project skills
 npm install -g @fission-ai/openspec
-cd ticket-system && openspec update
+cd ticket-system
+openspec init --scope global --tools claude,codex   # or: --tools all
 cd ..
 
 # grill-me and grilling, into your agent's global skills directory
 npx skills@latest add mattpocock/skills
 ```
 
+If OpenSpec reports that the project is already initialized, run `openspec update` inside `ticket-system/`, then copy the generated `openspec*` folders from `ticket-system/.agents/skills/` into your agent's global skills directory (for example `~/.claude/skills/` or `~/.codex/skills/`).
+
 When the `npx skills` installer asks, choose your agent and select `grill-me` and `grilling`. The OpenSpec skills are also committed under `ticket-system/.agents/skills/`, so the project carries its own copy.
 
-Skills are invoked as `/opsx:propose` and `/grill-me` in Claude Code, or `$opsx:propose` and `$grill-me` in Codex, depending on the agent.
+After this, the skills can be invoked as `/opsx:propose` and `/grill-me` in Claude Code, or `$opsx:propose` and `$grill-me` in Codex, depending on the agent.
 
 ### 5. Ticket system runtime
 
