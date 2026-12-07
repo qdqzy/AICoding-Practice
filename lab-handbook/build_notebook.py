@@ -216,9 +216,9 @@ code(r"""Install OpenSpec for this project (the project root is `ticket-system/`
    `ticket-system/.agents/skills/`.
 Report the output of both commands.""")
 
-md(r"""**What success looks like.** After the OpenSpec steps, type `/open` (or `$open`) in your agent — the OpenSpec skills appear in the menu:
+md(r"""**What success looks like.** After the OpenSpec steps, type `/open` (Claude Code), `$open` (older Codex), or `@open` (current Codex) — the OpenSpec skills appear in the menu:
 
-![OpenSpec skills in the $open menu](images/openspec-installed-menu.png)
+![OpenSpec skills in the skill menu](images/openspec-installed-menu.png)
 
 ![OpenSpec skill list with descriptions](images/openspec-skills-popup.png)""")
 
@@ -227,22 +227,26 @@ md(r"""**grill-me** — from Matt Pocock's public skill collection:""")
 code(r"""Install the grill-me skill: run `npx skills@latest add mattpocock/skills`.
 When the installer asks, choose this agent and select the `grill-me` and `grilling` skills.""")
 
-md(r"""**What success looks like.** Type `/grill` in your agent — both `grill-me` and `grilling` are available:
+md(r"""**What success looks like.** Type `/grill` (Claude Code) or `@grill` (current Codex) in your agent — both `grill-me` and `grilling` are available:
 
 ![grill-me and grilling in the skill menu](images/grill-me-skills-popup.png)""")
+
+md(r"""**Codex `@` menu.** Current Codex versions invoke skills with `@` rather than `/` or `$`. Typing `@grill` lists both skills:
+
+![Codex skill menu opened with @grill](images/codex-at-skill-menu.png)""")
 
 md(r"""This copies `grill-me` and `grilling` into your agent's global skills directory (for example `~/.claude/skills/` or `~/.codex/skills/`). The OpenSpec skills are versioned with the project, so every person — and every agent — gets the same workflow.
 
 ## 1.5 Verification
 
-With the lab folder open, type `/` or `$` in your agent — the available skills are pulled up automatically. You should see:
+With the lab folder open, type `/` (Claude Code), `$` (older Codex), or `@` (current Codex) in your agent — the available skills are pulled up automatically. You should see:
 
 - `/opsx:propose` — the OpenSpec propose step
 - `/grill-me` — the design-interview skill
 
 > 📸 **Screenshot checkpoint 1** — capture the skill menu in your agent showing both skills, and paste it into your lab report.
 
-Typing `$g` lists the installed `Grill Me` / `Grilling` skills alongside the OpenSpec commands:
+Typing `$g` in older Codex, or `@grill` in current Codex, lists the installed `Grill Me` / `Grilling` skills alongside the OpenSpec commands:
 
 ![Installed skills in the agent menu](images/grill-me-installed-menu.png)
 """)
@@ -378,7 +382,7 @@ A skill is invoked by **name**. The exact keystroke differs per tool, but the pa
 
 | Agent | How to call a skill | Example |
 |---|---|---|
-| Codex CLI | type `/` and the skill name in the prompt | `/opsx:propose` |
+| Codex CLI | type `@` and pick a skill (older versions use `/` or `$`) | `@grill` |
 | Claude Code | type `/` and the skill name | `/grill-me` |
 | Cursor | `@agent`-style mention, or just name the skill in the prompt | `use the openspec-propose skill to …` |
 | DeepSeek Harness | name the skill in your message; the agent loads it with its `skill` tool | `Use the grilling skill on this idea: …` |
@@ -555,7 +559,7 @@ confirmation dialogs, bulk reopen, notifications, and roles/permissions.
 Design constraints: reuse the existing status endpoint and the default-deny
 transition map; no schema change and no new dependencies.""")
 
-md(r"""#### if you use codex, change /openspec-propose into $openspec-propose""")
+md(r"""#### If you use Codex: type `@` and choose the OpenSpec propose skill (older Codex versions use `$openspec-propose`)""")
 
 md(r"""![Typing the reopen request with /openspec-propose](images/reopen-propose-prompt.png)""")
 

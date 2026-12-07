@@ -81,11 +81,12 @@ python -m pip install jupyterlab notebook -r ticket-system/backend/requirements.
 
 ### 4. Install the lab skills globally
 
-Paste this prompt into your agent. It installs both skills into your agent's **global** skills directory, so they are available in every project and in the built-in `/` (Claude Code) or `$` (Codex) menus:
+Paste this prompt into your agent. It installs both skills into your agent's **global** skills directory, so they are available in every project and in the built-in `/` (Claude Code) or `@` (current Codex) menus:
 
 ```text
 Install OpenSpec and grill-me globally for my AI coding agent, so I can invoke
-them with the built-in / commands in Claude Code or $ commands in Codex.
+them with the built-in / commands in Claude Code or @ commands in current
+Codex (older Codex versions use $).
 
 From ticket-system/, run: openspec init --scope global --tools claude,codex
 (use the tool names for your agent; `all` installs every supported agent).
@@ -112,7 +113,7 @@ If OpenSpec reports that the project is already initialized, run `openspec updat
 
 When the `npx skills` installer asks, choose your agent and select `grill-me` and `grilling`. The OpenSpec skills are also committed under `ticket-system/.agents/skills/`, so the project carries its own copy.
 
-After this, the skills can be invoked as `/opsx:propose` and `/grill-me` in Claude Code, or `$opsx:propose` and `$grill-me` in Codex, depending on the agent.
+After this, the skills can be invoked as `/opsx:propose` and `/grill-me` in Claude Code, or by typing `@` and choosing the skill in current Codex (older Codex versions use `$opsx:propose` and `$grill-me`), depending on the agent.
 
 ### 5. Ticket system runtime
 
