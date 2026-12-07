@@ -206,15 +206,19 @@ md(r"""The agent reports what it found and fixes what is missing. If it asks bef
 
 ## 1.4 Install the skills with the agent
 
-The two skills are also installed by talking to the agent. Give it one prompt at a time and read the output.
+The two skills are also installed by talking to the agent. Give it one prompt at a time and read the output. Install them **globally**, so you can invoke them from any project with `/`, `$`, or `@`.
 
-**OpenSpec** — the CLI plus the project skills:""")
+**OpenSpec** — the CLI plus global skills for your agent:""")
 
-code(r"""Install OpenSpec for this project (the project root is `ticket-system/`):
+code(r"""Install OpenSpec globally for this AI coding agent (the project root is `ticket-system/`):
 1. Run `npm install -g @fission-ai/openspec`.
-2. Run `openspec update` inside `ticket-system/` so its skills are written to
-   `ticket-system/.agents/skills/`.
-Report the output of both commands.""")
+2. Run `openspec init --scope global --tools claude,codex` inside `ticket-system/`
+   so the OpenSpec skills are written to this agent's global skills directory.
+   Replace `claude,codex` with your agent's tool names, or use `--tools all`.
+3. If OpenSpec reports that the project is already initialized, run
+   `openspec update`, then copy `ticket-system/.agents/skills/openspec*` into the
+   global skills directory (for example `~/.claude/skills/` or `~/.codex/skills/`).
+Report which global directory contains the skills.""")
 
 md(r"""**What success looks like.** After the OpenSpec steps, type `/open` (Claude Code), `$open` (older Codex), or `@open` (current Codex) — the OpenSpec skills appear in the menu:
 
@@ -235,7 +239,7 @@ md(r"""**Codex `@` menu.** Current Codex versions invoke skills with `@` rather 
 
 ![Codex skill menu opened with @grill](images/codex-at-skill-menu.png)""")
 
-md(r"""This copies `grill-me` and `grilling` into your agent's global skills directory (for example `~/.claude/skills/` or `~/.codex/skills/`). The OpenSpec skills are versioned with the project, so every person — and every agent — gets the same workflow.
+md(r"""This copies `grill-me` and `grilling` into your agent's global skills directory (for example `~/.claude/skills/` or `~/.codex/skills/`). The OpenSpec skills are installed globally too, so they are available from any project. The project also keeps its own copy under `ticket-system/.agents/skills/`, so the same workflow is versioned with the code.
 
 ## 1.5 Verification
 
